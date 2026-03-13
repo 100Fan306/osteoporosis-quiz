@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>骨质疏松症风险评估</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(to bottom, #fff1f2, #fff7ed);
+      min-height: 100vh;
+      color: #1f2937;
+    }
+    
+    .container {
+      max-width: 448px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      padding: 32px;
+      text-align: center;
+    }
+    
+    .logo {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, #fb7185, #fb923c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo svg {
+      width: 48px;
+      height: 48px;
+      fill: white;
+    }
+    
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+    
+    .subtitle {
+      font-size: 18px;
+      color: #6b7280;
+      margin-bottom: 32px;
+    }
+    
+    .info-box {
+      background: #fff1f2;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .info-box p {
+      font-size: 18px;
+      color: #374151;
+      line-height: 1.6;
+    }
+    
+    .info-box .highlight {
+      font-weight: 700;
+      color: #e11d48;
+    }
+    
+    .info-box .subtext {
+      font-size: 16px;
+      color: #6b7280;
+      margin-top: 12px;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 20px;
+      font-weight: 600;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #f43f5e, #f97316);
+      color: white;
+      box-shadow: 0 10px 15px -3px rgba(244, 63, 94, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 20px -3px rgba(244, 63, 94, 0.4);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: #e11d48;
+      border: 2px solid #fecdd3;
+      margin-top: 16px;
+    }
+    
+    .btn-secondary:hover {
+      background: #fff1f2;
+    }
+    
+    .voice-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    
+    .voice-toggle svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    .voice-toggle .icon-active {
+      color: #f43f5e;
+    }
+    
+    .voice-toggle .icon-inactive {
+      color: #9ca3af;
+    }
+    
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #d1d5db;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .switch.active {
+      background: #f43f5e;
+    }
+    
+    .switch::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .switch.active::after {
+      transform: translateX(20px);
+    }
+    
+    .voice-label {
+      font-size: 18px;
+      color: #4b5563;
+    }
+    
+    /* Quiz Page */
+    .quiz-header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 12px 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .quiz-header-inner {
+      max-width: 448px;
+      margin: 0 auto;
+    }
+    
+    .quiz-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    
+    .question-count {
+      font-size: 18px;
+      font-weight: 500;
+      color: #4b5563;
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background: #fecdd3;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f43f5e, #f97316);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    
+    .quiz-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 180px);
+      padding: 24px;
+    }
+    
+    .category-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: #fecdd3;
+      color: #be123c;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    
+    .question-text {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f2937;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    
+    .question-note {
+      font-size: 18px;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    
+    .answer-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    
+    .answer-btn {
+      padding: 20px;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .answer-btn.yes {
+      background: white;
+      border: 2px solid #fecdd3;
+      color: #be123c;
+    }
+    
+    .answer-btn.yes:hover {
+      background: #fff1f2;
+    }
+    
+    .answer-btn.yes.selected {
+      background: #f43f5e;
+      border-color: #f43f5e;
+      color: white;
+    }
+    
+    .answer-btn.no {
+      background: white;
+      border: 2px solid #e5e7eb;
+      color: #4b5563;
+    }
+    
+    .answer-btn.no:hover {
+      background: #f3f4f6;
+    }
+    
+    .answer-btn.no.selected {
+      background: #6b7280;
+      border-color: #6b7280;
+      color: white;
+    }
+    
+    .quiz-footer {
+      position: sticky;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e5e7eb;
+      padding: 16px 24px;
+    }
+    
+    .quiz-footer-inner {
+      max-width: 448px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .nav-btn {
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: 500;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    
+    .nav-btn.prev {
+      background: white;
+      border: 2px solid #e5e7eb;
+      color: #4b5563;
+    }
+    
+    .nav-btn.prev:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+    
+    .nav-btn.prev:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .nav-btn.next {
+      background: linear-gradient(135deg, #f43f5e, #f97316);
+      border: none;
+      color: white;
+    }
+    
+    .nav-btn.next:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+    
+    .nav-btn.next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    /* Result Page */
+    .result-page {
+      padding: 24px;
+      padding-bottom: 100px;
+    }
+    
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .score-circle.high {
+      background: linear-gradient(135deg, #f87171, #dc2626);
+    }
+    
+    .score-circle.medium {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+    }
+    
+    .score-circle.low {
+      background: linear-gradient(135deg, #4ade80, #10b981);
+    }
+    
+    .score-number {
+      font-size: 40px;
+      font-weight: 700;
+      color: white;
+    }
+    
+    .score-unit {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .risk-level {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .risk-level.high { color: #dc2626; }
+    .risk-level.medium { color: #d97706; }
+    .risk-level.low { color: #059669; }
+    
+    .risk-level svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    .risk-desc {
+      padding: 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #374151;
+    }
+    
+    .risk-desc.high {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    
+    .risk-desc.medium {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    
+    .risk-desc.low {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+    
+    .risk-desc .bold-red { font-weight: 700; color: #dc2626; }
+    .risk-desc .bold-amber { font-weight: 700; color: #d97706; }
+    .risk-desc .bold { font-weight: 700; }
+    
+    .risk-factors {
+      margin-top: 24px;
+    }
+    
+    .risk-factors h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .risk-factors svg {
+      width: 20px;
+      height: 20px;
+      color: #f59e0b;
+    }
+    
+    .factor-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: #fffbeb;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .factor-num {
+      width: 24px;
+      height: 24px;
+      background: #f59e0b;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .factor-content {
+      flex: 1;
+    }
+    
+    .factor-category {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #fde68a;
+      color: #92400e;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    
+    .factor-text {
+      font-size: 16px;
+      color: #374151;
+    }
+    
+    .qr-section {
+      margin-top: 24px;
+      text-align: center;
+    }
+    
+    .qr-section h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+    
+    .qr-section p {
+      font-size: 16px;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+    
+    .qr-code {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto;
+      background: #f3f4f6;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .qr-code img {
+      width: 144px;
+      height: 144px;
+    }
+    
+    .restart-btn {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e5e7eb;
+      padding: 16px 24px;
+    }
+    
+    .restart-btn-inner {
+      max-width: 448px;
+      margin: 0 auto;
+    }
+    
+    .restart-btn button {
+      width: 100%;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #f43f5e, #f97316);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 15px -3px rgba(244, 63, 94, 0.3);
+    }
+    
+    .restart-btn button:hover {
+      opacity: 0.9;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    /* QR Code Popup */
+    .qr-popup {
+      margin-top: 24px;
+      padding: 16px;
+      background: white;
+      border-radius: 12px;
+      border: 2px solid #fecdd3;
+    }
+    
+    .qr-popup p {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+    
+    .qr-popup .qr-container {
+      width: 192px;
+      height: 192px;
+      margin: 0 auto;
+      background: #f3f4f6;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Page -->
+  <div id="welcomePage" class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="container">
+      <div class="card">
+        <!-- Voice Toggle -->
+        <div class="voice-toggle">
+          <svg id="voiceIcon" class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <div id="voiceSwitch" class="switch active" onclick="toggleVoice()"></div>
+          <span class="voice-label">语音播报</span>
+        </div>
+        
+        <!-- Logo -->
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        
+        <h1>骨质疏松症风险评估</h1>
+        <p class="subtitle">国际骨质疏松基金会一分钟测试题</p>
+        
+        <div class="info-box">
+          <p>本测试共有<span class="highlight">19道</span>题目，请根据您的实际情况回答"是"或"否"。</p>
+          <p class="subtext">测试结果仅供参考，如有疑问请咨询专业医生</p>
+        </div>
+        
+        <button class="btn btn-primary" onclick="startQuiz()">开始测试</button>
+        <button class="btn btn-secondary" onclick="toggleQR()">
+          <svg style="width:20px;height:20px;display:inline-block;vertical-align:middle;margin-right:8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+          分享测试二维码
+        </button>
+        
+        <div id="qrPopup" class="qr-popup hidden">
+          <p>扫描二维码开始测试</p>
+          <div class="qr-container">
+            <img id="welcomeQR" src="" alt="二维码">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quiz Page -->
+  <div id="quizPage" class="hidden">
+    <div class="quiz-header">
+      <div class="quiz-header-inner">
+        <div class="quiz-header-top">
+          <span class="question-count" id="questionCount">第 1 / 19 题</span>
+          <div class="voice-toggle" style="margin-bottom:0;">
+            <svg id="quizVoiceIcon" class="icon-active" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <div id="quizVoiceSwitch" class="switch active" style="width:36px;height:20px;" onclick="toggleVoice()"></div>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 5.26%"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="quiz-content">
+      <div class="container">
+        <div class="card">
+          <div class="category-tag" id="categoryTag">年龄因素</div>
+          <h2 class="question-text" id="questionText">您的年龄是否超过40岁？</h2>
+          <div class="question-note hidden" id="questionNote"></div>
+          <div class="answer-buttons">
+            <button class="answer-btn yes" id="btnYes" onclick="selectAnswer('yes')">是</button>
+            <button class="answer-btn no" id="btnNo" onclick="selectAnswer('no')">否</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="quiz-footer">
+      <div class="quiz-footer-inner">
+        <button class="nav-btn prev" id="prevBtn" onclick="prevQuestion()">
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          上一题
+        </button>
+        <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()">
+          下一题
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Result Page -->
+  <div id="resultPage" class="hidden">
+    <div class="result-page">
+      <div class="container">
+        <div class="card">
+          <div class="score-circle" id="scoreCircle">
+            <div>
+              <div class="score-number" id="scoreNumber">0</div>
+              <div class="score-unit">分</div>
+            </div>
+          </div>
+          
+          <h2 class="risk-level" id="riskLevel">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 4l7.5 14h-15L12 6z"/></svg>
+            <span id="riskText">高风险</span>
+          </h2>
+          
+          <div class="risk-desc" id="riskDesc">
+            <!-- Risk description will be inserted here -->
+          </div>
+        </div>
+        
+        <div class="risk-factors card hidden" id="riskFactorsCard">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 4l7.5 14h-15L12 6z"/></svg>
+            您的风险因素
+          </h3>
+          <div id="riskFactorsList"></div>
+        </div>
+        
+        <div class="qr-section card">
+          <h3>分享测试</h3>
+          <p>扫描二维码，让家人朋友也来测试</p>
+          <div class="qr-code">
+            <img id="resultQR" src="" alt="二维码">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="restart-btn">
+      <div class="restart-btn-inner">
+        <button onclick="restart()">
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          重新测试
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Questions data
+    const questions = [
+      { id: 1, text: '您的年龄是否超过40岁？', category: '年龄因素' },
+      { id: 2, text: '您的母亲或父亲是否曾被诊断为骨质疏松或有过脆性骨折史（如轻微碰撞后骨折）？', category: '家族史' },
+      { id: 3, text: '您父母中一人有驼背？', category: '家族史' },
+      { id: 4, text: '您成年后是否曾经因为轻微的外力（如从站立高度跌倒）而发生过骨折？', category: '既往病史' },
+      { id: 5, text: '您是否经常摔倒（去年超过1次），或因为身体较虚弱而担心摔倒？', category: '身体状况' },
+      { id: 6, text: '您40岁以后身高是否减少3cm以上？', category: '身体状况' },
+      { id: 7, text: '您的体重是否较轻（BMI < 19 kg/m²）或体型偏瘦？', category: '体重因素', note: 'BMI计算公式=体重（kg）/身高（m）²' },
+      { id: 8, text: '您是否目前或曾经长期服用类固醇激素连续超过3个月？', category: '用药史' },
+      { id: 9, text: '您是否患有类风湿关节炎？', category: '疾病史' },
+      { id: 10, text: '您是否被诊断出有甲状腺功能亢进或甲状旁腺功能亢进、1型糖尿病、克罗恩病、乳糜泻、炎症性肠病等影响营养吸收的消化系统疾病或营养不良？', category: '疾病史' },
+      { id: 11, text: '女性回答：是否在45岁或以前停经？', category: '女性专属', genderNote: '女性' },
+      { id: 12, text: '女性回答：除了怀孕、绝经或子宫切除外，是否曾停经超过12个月？', category: '女性专属', genderNote: '女性' },
+      { id: 13, text: '女性回答：是否在50岁前切除卵巢又没有服用雌/孕激素补充剂？', category: '女性专属', genderNote: '女性' },
+      { id: 14, text: '男性回答：是否出现过阳痿、性欲减退或其他雄激素过低的相关症状？', category: '男性专属', genderNote: '男性' },
+      { id: 15, text: '您是否经常大量饮酒（每天饮用超过2个单位的乙醇，相当于啤酒1斤、葡萄酒3两或白酒1两）？', category: '生活习惯' },
+      { id: 16, text: '您目前是否吸烟？曾经是否有吸烟？', category: '生活习惯' },
+      { id: 17, text: '您是否每天运动量少于30分钟（包括做家务、走路和跑步等）？', category: '运动习惯' },
+      { id: 18, text: '您是否不能食用乳制品，又没有补充钙剂？', category: '饮食习惯' },
+      { id: 19, text: '您是否每天从事户外活动时间少于10分钟（缺乏阳光照射），又没有补充维生素D？', category: '生活习惯' },
+    ];
+
+    // State
+    let currentQuestion = 0;
+    let answers = questions.map(q => ({ questionId: q.id, answer: null }));
+    let voiceEnabled = true;
+
+    // Initialize QR codes
+    function initQRCodes() {
+      const url = encodeURIComponent(window.location.href);
+      document.getElementById('welcomeQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${url}`;
+      document.getElementById('resultQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${url}`;
+    }
+
+    // Voice functions
+    function speak(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      updateVoiceUI();
+      if (!voiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function updateVoiceUI() {
+      const voiceIcon = document.getElementById('voiceIcon');
+      const voiceSwitch = document.getElementById('voiceSwitch');
+      const quizVoiceIcon = document.getElementById('quizVoiceIcon');
+      const quizVoiceSwitch = document.getElementById('quizVoiceSwitch');
+      
+      if (voiceEnabled) {
+        voiceIcon.classList.remove('icon-inactive');
+        voiceIcon.classList.add('icon-active');
+        voiceSwitch.classList.add('active');
+        quizVoiceIcon.classList.remove('icon-inactive');
+        quizVoiceIcon.classList.add('icon-active');
+        quizVoiceSwitch.classList.add('active');
+      } else {
+        voiceIcon.classList.remove('icon-active');
+        voiceIcon.classList.add('icon-inactive');
+        voiceSwitch.classList.remove('active');
+        quizVoiceIcon.classList.remove('icon-active');
+        quizVoiceIcon.classList.add('icon-inactive');
+        quizVoiceSwitch.classList.remove('active');
+      }
+    }
+
+    // Page navigation
+    function showPage(pageId) {
+      document.getElementById('welcomePage').classList.add('hidden');
+      document.getElementById('quizPage').classList.add('hidden');
+      document.getElementById('resultPage').classList.add('hidden');
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      answers = questions.map(q => ({ questionId: q.id, answer: null }));
+      showPage('quizPage');
+      updateQuestion();
+      speakQuestion();
+    }
+
+    function restart() {
+      showPage('welcomePage');
+      speak('欢迎参加骨质疏松症风险评估测试。本测试共有19道题目，请根据您的实际情况回答。');
+    }
+
+    // Quiz functions
+    function updateQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('questionCount').textContent = `第 ${currentQuestion + 1} / ${questions.length} 题`;
+      document.getElementById('progressFill').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      document.getElementById('categoryTag').textContent = q.category + (q.genderNote ? ` · ${q.genderNote}专属` : '');
+      document.getElementById('questionText').textContent = q.text;
+      
+      const noteEl = document.getElementById('questionNote');
+      if (q.note) {
+        noteEl.textContent = '💡 ' + q.note;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+      
+      // Update answer buttons
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const answer = answers[currentQuestion].answer;
+      
+      btnYes.classList.toggle('selected', answer === 'yes');
+      btnNo.classList.toggle('selected', answer === 'no');
+      
+      // Update navigation buttons
+      document.getElementById('prevBtn').disabled = currentQuestion === 0;
+      document.getElementById('nextBtn').disabled = !answer;
+      document.getElementById('nextBtn').innerHTML = currentQuestion === questions.length - 1 
+        ? '查看结果<svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>'
+        : '下一题<svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+    }
+
+    function speakQuestion() {
+      const q = questions[currentQuestion];
+      let text = `第${currentQuestion + 1}题，${q.text}`;
+      if (q.note) text += `。${q.note}`;
+      speak(text);
+    }
+
+    function selectAnswer(answer) {
+      answers[currentQuestion].answer = answer;
+      updateQuestion();
+      
+      // Auto advance after selection
+      setTimeout(() => {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion++;
+          updateQuestion();
+          speakQuestion();
+        } else {
+          showResult();
+        }
+      }, 300);
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        updateQuestion();
+        speakQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (!answers[currentQuestion].answer) return;
+      
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        updateQuestion();
+        speakQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    // Result functions
+    function showResult() {
+      showPage('resultPage');
+      
+      const score = answers.reduce((sum, a) => sum + (a.answer === 'yes' ? 1 : 0), 0);
+      let level = 'low';
+      if (score >= 6) level = 'high';
+      else if (score > 0) level = 'medium';
+      
+      // Update score
+      document.getElementById('scoreNumber').textContent = score;
+      const scoreCircle = document.getElementById('scoreCircle');
+      scoreCircle.className = 'score-circle ' + level;
+      
+      // Update risk level
+      const riskLevel = document.getElementById('riskLevel');
+      const riskText = document.getElementById('riskText');
+      riskLevel.className = 'risk-level ' + level;
+      
+      const riskDesc = document.getElementById('riskDesc');
+      riskDesc.className = 'risk-desc ' + level;
+      
+      if (level === 'high') {
+        riskText.textContent = '高风险';
+        riskLevel.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 4l7.5 14h-15L12 6z"/></svg><span>高风险</span>';
+        riskDesc.innerHTML = '您的骨质疏松症发生风险为<span class="bold-red">高风险（＞70%）</span>，建议您主动去医院（内分泌科、骨科、老年科）咨询，并接受<span class="bold">DXA骨密度检查</span>，这是最直接、准确的发现方法。不应等待出现疼痛或身高变矮。早期发现，才能进行有效干预，预防骨折发生。';
+      } else if (level === 'medium') {
+        riskText.textContent = '中风险';
+        riskLevel.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>中风险</span>';
+        riskDesc.innerHTML = '您的骨质疏松症发生风险为<span class="bold-amber">中风险</span>，应尽早接受专业骨质疏松症检查，并开展骨质疏松症风险管理。建议您主动去医院（内分泌科、骨科、老年科）咨询，并接受<span class="bold">DXA骨密度检查</span>，这是最直接、准确的发现方法。不应等待出现疼痛或身高变矮。早期发现，才能进行有效干预，预防骨折发生。';
+      } else {
+        riskText.textContent = '低风险';
+        riskLevel.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>低风险</span>';
+        riskDesc.innerHTML = '您的骨质疏松症发生风险为低风险。';
+      }
+      
+      // Update risk factors
+      const factors = answers.filter(a => a.answer === 'yes').map(a => questions.find(q => q.id === a.questionId)).filter(Boolean);
+      const factorsCard = document.getElementById('riskFactorsCard');
+      const factorsList = document.getElementById('riskFactorsList');
+      
+      if (factors.length > 0) {
+        factorsCard.classList.remove('hidden');
+        factorsList.innerHTML = factors.map((f, i) => `
+          <div class="factor-item">
+            <span class="factor-num">${i + 1}</span>
+            <div class="factor-content">
+              <span class="factor-category">${f.category}</span>
+              <p class="factor-text">${f.text}</p>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        factorsCard.classList.add('hidden');
+      }
+      
+      // Speak result
+      speak(`测试完成。您的总得分为${score}分。您的骨质疏松症发生风险为${level === 'high' ? '高' : level === 'medium' ? '中' : '低'}风险。`);
+    }
+
+    // QR Code toggle
+    function toggleQR() {
+      const popup = document.getElementById('qrPopup');
+      popup.classList.toggle('hidden');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      initQRCodes();
+      if (voiceEnabled) {
+        speak('欢迎参加骨质疏松症风险评估测试。本测试共有19道题目，请根据您的实际情况回答。');
+      }
+    });
+  </script>
+</body>
+</html>
